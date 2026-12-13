@@ -18,7 +18,7 @@ CREATE TABLE Categories (
     CategoryName VARCHAR(50) NOT NULL
 );
 
--- B.Customers Tablosu
+-- C.Customers Tablosu
 CREATE TABLE Customers (
     CustomerID INT IDENTITY(1,1) PRIMARY KEY,
     FullName VARCHAR(50),
@@ -26,7 +26,7 @@ CREATE TABLE Customers (
     Email VARCHAR(100) UNIQUE
 );
 
--- C.Products Tablosu
+-- B.Products Tablosu
 CREATE TABLE Products (
     ProductID INT IDENTITY(1,1) PRIMARY KEY,
     ProductName VARCHAR(100) NOT NULL,
@@ -98,7 +98,7 @@ INSERT INTO Orders (CustomerID, OrderDate, TotalAmount) VALUES
 (1, '20261201 11:25', 1318.00),
 (4, '20261208 18:55', 704.00);
 
--- Görev 5: Sipariş Detayları
+-- Görev 4: Sipariş Detayları
 INSERT INTO OrderDetails (OrderID, ProductID, Quantity) VALUES
 (1, 1, 1), (1, 6, 2),
 (2, 4, 1), (2, 9, 2),
@@ -133,8 +133,8 @@ INNER JOIN Products p ON p.ProductID = od.ProductID
 INNER JOIN Categories cat ON cat.CategoryID = p.CategoryID
 WHERE c.FullName = N'Ahmet Yılmaz';
 
--- Sorgu 4 Gruplama ve Aggregate Fonksiyonlar
-SELECT cat.CategoryName, COUNT(p.ProductID) AS UrunSayısı
+-- Sorgu 4 - Gruplama ve Aggregate Fonksiyonlar
+SELECT cat.CategoryName, COUNT(p.ProductID) AS UrunSayisi
 FROM Categories cat
 LEFT JOIN Products p ON cat.CategoryID = p.CategoryID
 GROUP BY cat.CategoryName;
@@ -153,7 +153,7 @@ FROM Orders;
 -- BÖLÜM 4: İleri Seviye Nesneler
 -- View
 GO
-CREATE VIEW vw_SiparisOzet AS
+CREATE OR ALTER VIEW vw_SiparisOzet AS
 SELECT c.FullName, o.OrderDate, p.ProductName, od.Quantity
 FROM Customers c    
 INNER JOIN Orders o ON c.CustomerID = o.CustomerID
